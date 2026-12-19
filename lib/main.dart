@@ -73,11 +73,12 @@ class _JournalState extends State<Journal> {
     try {
       final db = store ??= await VisitStore.open();
       final local = await db.today();
-      if (mounted)
+      if (mounted) {
         setState(() {
           rows = local;
           failed = false;
         });
+      }
       await db.sync();
       final updated = await db.today();
       if (mounted) setState(() => rows = updated);
